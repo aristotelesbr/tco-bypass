@@ -10,6 +10,20 @@ Useful if you run Pi-hole or any DNS blocker that blocks the `t.co` domain.
 
 ---
 
+## Quick install (download & use)
+
+- Download `tco-bypass.zip` (or build it with the command below) and keep `manifest.json`, `content.js`, and `icons/` inside.
+- Firefox install-from-file: open `about:addons` → gear icon → **Install Add-on From File...** → select `tco-bypass.zip`.
+- Temporary test (no zip): `about:debugging` → **This Firefox** → **Load Temporary Add-on...** → select `manifest.json`.
+
+Build the zip manually:
+
+```bash
+zip -r tco-bypass.zip manifest.json content.js README.md icons/
+```
+
+---
+
 ## How it works
 
 Twitter renders the final URL in the visible link text. The extension reads that text and swaps the `t.co` `href` before you click, using a `MutationObserver` to also catch dynamically loaded content.
@@ -102,6 +116,16 @@ tco-bypass/
 
 ---
 
+## Contributing
+
+- Use the temporary load steps to test changes quickly.
+- Before opening a PR, build the zip and validate in Firefox (temporary or install-from-file).
+- Keep README/manifest in sync if you change icons or user-facing text.
+
 ## License
 
-MIT
+MIT. Veja `LICENSE`.
+
+## Code of Conduct
+
+Veja `CODE_OF_CONDUCT.md`.
